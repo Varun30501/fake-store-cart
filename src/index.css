@@ -1,0 +1,81 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Standardizing to a light scheme background */
+  color-scheme: light;
+  color: #213547; /* Dark text for light background */
+  background-color: #ffffff; /* White background for the entire page */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* MODIFIED: Remove max-width and padding to allow content to span the whole page width */
+#root {
+  /* max-width: 1280px; <- REMOVED */
+  width: 100%; /* Ensure it takes full width */
+  margin: 0 auto;
+  padding: 0; /* REMOVED padding: 2rem; */
+  text-align: center;
+}
+
+/* ... (other root and link styles unchanged) ... */
+
+body {
+  margin: 0;
+  /* align items to start instead of center for a proper top-to-bottom layout */
+  display: flex;
+  place-items: flex-start;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Set body background to white to match root */
+  background-color: #ffffff;
+}
+
+/* ... (H1 and button styles unchanged) ... */
+
+/* Differentiate product vs cart buttons */
+.product-button {
+  transition: all 0.2s ease-in-out;
+  /* Custom styles for product button */
+  background-color: #3b82f6; /* Tailwind blue-600 */
+  color: white;
+  border: none;
+  padding: 0.6em 1.2em; /* Restore default button padding */
+}
+.product-button:hover {
+  background-color: #2563eb; /* Tailwind blue-700 */
+  border-color: #3b82f6;
+}
+
+.cart-button {
+  transition: all 0.2s ease-in-out;
+  /* Custom styles for cart button */
+  background-color: #9333ea; /* Tailwind purple-600 */
+  color: white;
+  border: none;
+  padding: 0.6em 1.2em; /* Restore default button padding */
+}
+.cart-button:hover {
+  background-color: #7e22ce; /* Tailwind purple-700 */
+  border-color: #9333ea;
+}
+/* Ensure default button styles don't conflict with tailored component styles */
+button {
+  /* Keep base styles for unstyled buttons */
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #f9f9f9; /* Light background for default button */
+  color: #213547; /* Dark text for default button */
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+/* ... (media query unchanged) ... */
